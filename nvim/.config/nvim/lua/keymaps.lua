@@ -17,6 +17,8 @@ map("n", "<leader>fb", tb("buffers"), { desc = "Find Buffers" })
 map("n", "<leader><leader>", tb("buffers"), { desc = "Find Buffers" })
 map("n", "<leader>fs", tb("lsp_document_symbols"), { desc = "Find Document Symbols" })
 map("n", "<leader>fS", tb("lsp_dynamic_workspace_symbols"), { desc = "Find Workspace Symbols" })
+map("n", "<leader>fr", tb("lsp_references"), { desc = "Find References" })
+map("n", "<leader>fi", tb("lsp_implementations"), { desc = "Find Implementations" })
 
 ----- [ Buffers (<Tab>/<S-Tab> plus Neovim native ]b / [b) ] -----
 map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next Buffer" })

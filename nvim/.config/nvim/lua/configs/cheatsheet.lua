@@ -14,6 +14,7 @@ local sections = {
       { "<leader>fd", "Find diagnostics" },
       { "<leader>fq", "Find quickfix items" },
       { "<leader>fs / fS", "Document / workspace symbols" },
+      { "<leader>fr / fi", "Find LSP refs / impls" },
       { "<leader>fk", "Fuzzy search ALL keymaps" },
       { "<leader>fh", "Find Neovim help tags" },
       { "<leader>th", "Pick & save colorscheme" },
