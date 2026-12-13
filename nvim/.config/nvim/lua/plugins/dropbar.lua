@@ -10,14 +10,15 @@ require("dropbar").setup({
       if not vim.api.nvim_buf_is_valid(buf) or not vim.api.nvim_win_is_valid(win) then
         return false
       end
-      if vim.bo[buf].buftype ~= "" then
+      if vim.bo[buf].buftype ~= "" or vim.api.nvim_buf_get_name(buf) == "" then
         return false
       end
       if vim.api.nvim_win_get_config(win).relative ~= "" then
         return false
       end
+      local ok, parser = pcall(vim.treesitter.get_parser, buf)
       return vim.bo[buf].ft == "markdown"
-        or pcall(vim.treesitter.get_parser, buf)
+        or (ok and parser ~= nil)
         or not vim.tbl_isempty(vim.lsp.get_clients({ bufnr = buf, method = "textDocument/documentSymbol" }))
     end,
   },
