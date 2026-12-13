@@ -121,6 +121,17 @@ function M.render()
   end
 
   local parts = {}
+
+  -- Shift tabs right so they align with the main editor window instead of sitting over NvimTree
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local win_buf = vim.api.nvim_win_get_buf(win)
+    if vim.bo[win_buf].filetype == "NvimTree" then
+      local width = vim.api.nvim_win_get_width(win)
+      -- +1 accounts for the vertical split separator between NvimTree and your code window
+      table.insert(parts, "%#TblFill#" .. string.rep(" ", width + 1))
+      break
+    end
+  end
   for i, buf in ipairs(bufs) do
     local is_active = buf == cur
     local full = vim.api.nvim_buf_get_name(buf)
